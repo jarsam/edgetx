@@ -574,16 +574,16 @@ bool touchPanelInit(void)
       }
 
       TRACE("Chip config Ver:%x", tmp[0]);
-      if ((tp_gt911_cfgVer == 0) || (tmp[0] < tp_gt911_cfgVer)) { // Config ver
-        TRACE("Sending new config %d", GT911_CFG_NUMBER);
-        if (!I2C_GT911_SendConfig(tp_gt911_cfgVer)) {
-          TRACE("GT911 ERROR: sending configration failed");
-        }
-        if (!I2C_GT911_ReadRegister(GT911_CONFIG_REG, tmp, 1)) {
-          TRACE("GT911 ERROR: configuration register read failed");
-        }
-        tp_gt911_cfgVer = tmp[0];
-      }
+      // if ((tp_gt911_cfgVer == 0) || (tmp[0] < tp_gt911_cfgVer)) { // Config ver
+      //   TRACE("Sending new config %d", GT911_CFG_NUMBER);
+      //   if (!I2C_GT911_SendConfig(tp_gt911_cfgVer)) {
+      //     TRACE("GT911 ERROR: sending configration failed");
+      //   }
+      //   if (!I2C_GT911_ReadRegister(GT911_CONFIG_REG, tmp, 1)) {
+      //     TRACE("GT911 ERROR: configuration register read failed");
+      //   }
+      //   tp_gt911_cfgVer = tmp[0];
+      // }
 
       if (!I2C_GT911_ReadRegister(GT911_FIRMWARE_VERSION_REG, tmp, 2)) {
         TRACE("GT911 ERROR: reading firmware version failed");

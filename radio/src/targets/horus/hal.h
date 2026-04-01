@@ -817,7 +817,7 @@
 #elif defined(PCBX10)
   #define LCD_GPIO_NRST                 GPIO_PIN(GPIOI, 10) // PI.10
 #endif
-#if defined(PCBX10) && !defined(RADIO_T18) && !defined(RADIO_V16)
+#if defined(PCBX10) //&& !defined(RADIO_T18) && !defined(RADIO_V16)
   #define LCD_VERTICAL_INVERT
 #endif
 #define LTDC_IRQ_PRIO                   4
